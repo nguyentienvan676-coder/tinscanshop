@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản trị đơn hàng — TINSCAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 18V10M9 18V6M14 18v-5M19 18V9"/></svg></span>
+      <span>TINSCAN<small>QUẢN TRỊ</small></span>
+    </a>
+    <nav class="main-nav" style="display:flex">
+      <a href="index.html">← Về trang bán hàng</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm hidden" type="button" data-logout>Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main">
+
+  <!-- ============ ĐĂNG NHẬP ============ -->
+  <section class="login-wrap" data-login-view>
+    <form class="login-card" data-login-form novalidate>
+      <div class="login-head">
+        <div class="success-icon" style="margin:0 0 14px">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h1>Đăng nhập quản trị</h1>
+        <p class="muted">Khu vực dành riêng cho chủ website TINSCAN.</p>
+      </div>
+      <div class="field">
+        <label for="user">Tên đăng nhập</label>
+        <input id="user" name="user" type="text" autocomplete="username" placeholder="admin" required>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <p class="login-error hidden" data-login-error></p>
+      <button class="btn btn-primary btn-full" type="submit" style="margin-top:18px">Đăng nhập</button>
+      <p class="muted login-note">
+        Mật khẩu được kiểm tra ở server và lưu dạng băm (scrypt), không nằm trong mã nguồn trang web.
+        Mật khẩu lần đầu nằm trong <code>data/initial-password.txt</code> hoặc in ra ở cửa sổ chạy <code>node server.js</code>.
+      </p>
+    </form>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="dash hidden" data-dash-view>
+    <div class="dash-head">
+      <div>
+        <h1>Đơn hàng</h1>
+        <p class="muted" data-user-line>—</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-refresh>Tải lại</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-toggle-password>Đổi mật khẩu</button>
+      </div>
+    </div>
+
+    <form class="panel password-box hidden" data-password-form novalidate>
+      <h3 style="font-size:.98rem;margin-bottom:14px">Đổi mật khẩu quản trị</h3>
+      <div class="form-grid">
+        <div class="field"><label>Mật khẩu hiện tại</label><input type="password" name="current" autocomplete="current-password"></div>
+        <div class="field"><label>Mật khẩu mới (≥ 8 ký tự)</label><input type="password" name="next" autocomplete="new-password"></div>
+      </div>
+      <p class="login-error hidden" data-password-error style="margin-top:10px"></p>
+      <button class="btn btn-primary btn-sm" type="submit" style="margin-top:14px">Lưu mật khẩu mới</button>
+    </form>
+
+    <div class="stat-grid">
+      <div class="stat-card"><small>Tổng đơn</small><strong data-stat-total>0</strong></div>
+      <div class="stat-card"><small>Chờ xác nhận</small><strong data-stat-pending>0</strong></div>
+      <div class="stat-card"><small>Doanh thu (đã chốt)</small><strong data-stat-revenue>0đ</strong></div>
+      <div class="stat-card"><small>Đơn hôm nay</small><strong data-stat-today>0</strong></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" data-status-filters>
+        <button class="chip active" type="button" data-status="all">Tất cả</button>
+        <button class="chip" type="button" data-status="pending">Chờ xác nhận</button>
+        <button class="chip" type="button" data-status="processing">Đang chạy</button>
+        <button class="chip" type="button" data-status="done">Hoàn thành</button>
+        <button class="chip" type="button" data-status="cancel">Đã huỷ</button>
+      </div>
+      <input class="search-input" type="search" placeholder="Tìm mã đơn, tên, SĐT, link…" data-search>
+    </div>
+
+    <div class="orders-empty hidden" data-empty>Chưa có đơn hàng nào.</div>
+    <div class="orders-wrap" data-orders-wrap>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách</th>
+            <th>Dịch vụ</th>
+            <th>Tổng</th>
+            <th>Trạng thái</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody data-orders-body></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

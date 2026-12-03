@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt hàng &amp; thanh toán — TINSCAN VN</title>
+<meta name="description" content="Điền thông tin nhận dịch vụ và chọn phương thức thanh toán để hoàn tất đơn hàng tại TINSCAN VN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 18V10M9 18V6M14 18v-5M19 18V9"/></svg></span>
+      <span>TINSCAN<small>VIETNAM</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="dich-vu.html">Dịch vụ</a>
+      <a href="dich-vu.html#bang-gia">Bảng giá</a>
+      <a href="index.html#quy-trinh">Quy trình</a>
+      <a href="index.html#faq">Hỏi đáp</a>
+      <a href="tai-khoan.html">Tài khoản</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-link" href="gio-hang.html">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.7 9.5a2 2 0 0 1-2 1.5H8.4a2 2 0 0 1-2-1.6L4.6 3.5H2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="label">Giỏ hàng</span>
+        <span class="cart-badge" data-cart-badge>0</span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><a href="gio-hang.html">Giỏ hàng</a><span>/</span><span>Đặt hàng</span></div>
+      <h1>Thông tin đặt hàng</h1>
+      <p>TINSCAN chỉ cần link công khai của trang/bài viết cần tăng. Không yêu cầu mật khẩu hay quyền quản trị tài khoản.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:34px">
+    <div class="container">
+      <div class="cart-layout" data-checkout-body>
+        <form class="panel" data-checkout-form novalidate>
+          <h3 style="font-size:1.05rem;margin-bottom:18px">Thông tin liên hệ &amp; nhận dịch vụ</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Họ và tên <span class="req">*</span></label>
+              <input id="name" name="name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phone">Số điện thoại / Zalo <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="0969765548" autocomplete="tel">
+            </div>
+            <div class="field full">
+              <label for="email">Email (không bắt buộc)</label>
+              <input id="email" name="email" type="email" placeholder="ban@email.com" autocomplete="email">
+            </div>
+            <div class="field full">
+              <label for="link">Link cần tăng <span class="req">*</span></label>
+              <input id="link" name="link" type="url" placeholder="https://facebook.com/ten-fanpage-cua-ban">
+              <small class="hint">Ví dụ: link fanpage, link bài viết, link video TikTok/YouTube hoặc @username.</small>
+            </div>
+            <div class="field full">
+              <label for="note">Ghi chú cho đơn hàng</label>
+              <textarea id="note" name="note" placeholder="Ví dụ: chạy giờ hành chính, chia 500 like mỗi ngày..."></textarea>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.05rem;margin:26px 0 14px">Phương thức thanh toán</h3>
+          <div class="pay-options">
+            <label class="pay-opt active">
+              <input type="radio" name="payment" value="bank" checked>
+              <span><b>Chuyển khoản ngân hàng</b><small>Vietcombank • STK hiển thị sau khi xác nhận đơn</small></span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="payment" value="momo">
+              <span><b>Ví MoMo</b><small>Thanh toán ngay, đơn được ưu tiên xử lý</small></span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="payment" value="zalopay">
+              <span><b>ZaloPay</b><small>Hỗ trợ ví điện tử ZaloPay và thẻ ATM nội địa</small></span>
+            </label>
+          </div>
+
+          <div class="notice mt-24">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span>Đơn hàng được ghi nhận và gửi về Zalo của TINSCAN để shop xác nhận. Bản demo chưa nối cổng thanh toán tự động — bạn chuyển khoản sau khi shop xác nhận.</span>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit" style="margin-top:20px">
+            Xác nhận đặt hàng
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <aside class="summary-box">
+          <h3 style="font-size:1rem;margin-bottom:16px">Đơn hàng của bạn</h3>
+          <div data-checkout-summary></div>
+          <p class="muted" style="font-size:.78rem;margin-top:14px">Bằng việc đặt hàng, bạn xác nhận đã đọc điều khoản dịch vụ và chính sách bảo hành.</p>
+          <a class="btn btn-ghost btn-full btn-sm" href="gio-hang.html" style="margin-top:8px">← Sửa giỏ hàng</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:14px">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 18V10M9 18V6M14 18v-5M19 18V9"/></svg></span>
+          <span>TINSCAN<small>VIETNAM</small></span>
+        </a>
+        <p>Dịch vụ tăng trưởng mạng xã hội cho shop, doanh nghiệp và nhà sáng tạo nội dung tại Việt Nam.</p>
+      </div>
+      <div>
+        <h4>Dịch vụ</h4>
+        <ul>
+          <li><a href="dich-vu.html">Facebook</a></li>
+          <li><a href="dich-vu.html">Instagram</a></li>
+          <li><a href="dich-vu.html">TikTok</a></li>
+          <li><a href="dich-vu.html">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="index.html#quy-trinh">Quy trình đặt hàng</a></li>
+          <li><a href="index.html#faq">Câu hỏi thường gặp</a></li>
+          <li><a href="gio-hang.html">Giỏ hàng</a></li>
+          <li><a href="thanh-toan.html">Thanh toán</a></li>
+          <li><a href="admin.html">Quản trị đơn hàng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><a href="mailto:hotro@tinscan.vn">hotro@tinscan.vn</a></li>
+          <li><a href="tel:0969765548">0969 765 548 (Zalo)</a></li>
+          <li><a href="https://zalo.me/0969765548" target="_blank" rel="noopener">Zalo: 0969 765 548</a></li>
+          <li>8h–22h, Thứ 2 – Chủ nhật</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TINSCAN VN. Trang demo — dữ liệu và giá chỉ mang tính minh hoạ.</span>
+      <span>Không liên kết chính thức với Meta, TikTok, Google hay Telegram.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

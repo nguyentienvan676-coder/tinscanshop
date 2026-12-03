@@ -1,0 +1,38 @@
+# Render Blueprint — deploy TINSCAN (web + API trong 1 service)
+# Dùng: Render Dashboard -> New -> Blueprint -> chọn repo GitHub này
+#
+# LƯU Ý VỀ DỮ LIỆU:
+# - plan "free": ổ đĩa tạm, mỗi lần deploy/restart lại sẽ mất đơn hàng + tài khoản khách.
+# - Muốn giữ dữ liệu: đổi plan sang gói có ổ đĩa (trả phí) và bỏ comment phần "disk" bên dưới.
+services:
+  - type: web
+    name: tinscan
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /index.html
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: PAYOS_CLIENT_ID
+        sync: false
+      - key: PAYOS_API_KEY
+        sync: false
+      - key: PAYOS_CHECKSUM_KEY
+        sync: false
+      - key: ZALO_OA_TOKEN
+        sync: false
+      - key: ZALO_OA_USER_ID
+        sync: false
+    # disk:
+    #   name: tinscan-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1

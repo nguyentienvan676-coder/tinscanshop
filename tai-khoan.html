@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài khoản khách hàng — TINSCAN</title>
+<meta name="description" content="Đăng ký hoặc đăng nhập tài khoản TINSCAN để theo dõi đơn hàng đã đặt và lịch sử mua dịch vụ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 18V10M9 18V6M14 18v-5M19 18V9"/></svg></span>
+      <span>TINSCAN<small>VIETNAM</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="dich-vu.html">Dịch vụ</a>
+      <a href="index.html#quy-trinh">Quy trình</a>
+      <a href="index.html#faq">Hỏi đáp</a>
+      <a href="tai-khoan.html">Tài khoản</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-link" href="gio-hang.html">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.7 9.5a2 2 0 0 1-2 1.5H8.4a2 2 0 0 1-2-1.6L4.6 3.5H2"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="label">Giỏ hàng</span>
+        <span class="cart-badge" data-cart-badge>0</span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main">
+
+  <!-- ============ ĐĂNG NHẬP / ĐĂNG KÝ ============ -->
+  <section data-auth-view>
+    <div class="section-head center" style="margin-bottom:30px">
+      <div class="eyebrow">Tài khoản</div>
+      <h2>Đăng nhập để theo dõi đơn hàng</h2>
+      <p>Đăng ký bằng số điện thoại — không cần email. Tài khoản giúp bạn xem lại mọi đơn đã đặt và trạng thái xử lý.</p>
+    </div>
+
+    <div class="acct-grid">
+      <!-- Đăng nhập -->
+      <form class="login-card" data-login-form novalidate>
+        <h3 style="font-size:1.1rem;margin-bottom:16px">Đăng nhập</h3>
+        <div class="field">
+          <label for="loginPhone">Số điện thoại</label>
+          <input id="loginPhone" name="phone" type="tel" autocomplete="username" placeholder="0969765548">
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="loginPass">Mật khẩu</label>
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••">
+        </div>
+        <p class="login-error hidden" data-login-error></p>
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:18px">Đăng nhập</button>
+      </form>
+
+      <!-- Đăng ký -->
+      <form class="login-card" data-register-form novalidate>
+        <h3 style="font-size:1.1rem;margin-bottom:16px">Đăng ký mới</h3>
+        <div class="field">
+          <label for="regName">Họ và tên</label>
+          <input id="regName" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="regPhone">Số điện thoại / Zalo</label>
+          <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="0969765548">
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="regPass">Mật khẩu (≥ 6 ký tự)</label>
+          <input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="••••••">
+        </div>
+        <p class="login-error hidden" data-register-error></p>
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:18px">Tạo tài khoản</button>
+        <p class="muted login-note">Mật khẩu được băm (scrypt) và lưu trên server, không lưu trong trình duyệt.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ KHU VỰC TÀI KHOẢN ============ -->
+  <section class="hidden" data-account-view>
+    <div class="dash-head">
+      <div>
+        <h1>Xin chào, <span data-account-name>—</span></h1>
+        <p class="muted" data-account-phone>—</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-refresh>Tải lại</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-logout>Đăng xuất</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><small>Tổng đơn của bạn</small><strong data-stat-total>0</strong></div>
+      <div class="stat-card"><small>Đang xử lý</small><strong data-stat-active>0</strong></div>
+      <div class="stat-card"><small>Hoàn thành</small><strong data-stat-done>0</strong></div>
+      <div class="stat-card"><small>Tổng chi tiêu</small><strong data-stat-spent>0đ</strong></div>
+    </div>
+
+    <div class="orders-empty hidden" data-empty>Bạn chưa có đơn hàng nào. <a href="dich-vu.html" style="color:#22d3ee">Chọn dịch vụ ngay →</a></div>
+    <div class="acct-orders" data-orders></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 TINSCAN VN.</span>
+      <span><a href="index.html" style="color:#94a3c4">Trang chủ</a> · <a href="admin.html" style="color:#94a3c4">Quản trị</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/account.js"></script>
+</body>
+</html>
